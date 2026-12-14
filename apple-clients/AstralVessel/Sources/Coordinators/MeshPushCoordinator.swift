@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(UIKit)
 import UIKit
+#endif
 
 /// MeshPushCoordinator bridges the Rust AstralKernel events to the iOS NotificationAdapter.
 final class MeshPushCoordinator {
