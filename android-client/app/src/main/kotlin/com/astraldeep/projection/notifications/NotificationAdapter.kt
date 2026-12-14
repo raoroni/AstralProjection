@@ -28,7 +28,7 @@ class NotificationAdapter(private val context: Context) {
                 Manifest.permission.POST_NOTIFICATIONS
             ) == PackageManager.PERMISSION_GRANTED
         } else {
-            true // Permissions granted at install time on older OS
+            true
         }
     }
 
@@ -38,12 +38,11 @@ class NotificationAdapter(private val context: Context) {
      */
     fun showLocalNotification(id: Int, title: String, content: String) {
         if (!hasPermission()) {
-            // Log denial for audit boundaries
             return
         }
 
         val builder = NotificationCompat.Builder(context, NotificationChannelManager.CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info) // Placeholder for AppIcon
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(title)
             .setContentText(content)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -57,7 +56,6 @@ class NotificationAdapter(private val context: Context) {
      */
     fun handleProviderFailure(errorCode: String) {
         // Implementation for graceful degradation
-        // In a thin-client mesh, this might trigger a fallback to long-polling if authorized
     }
 
     fun dismissNotification(id: Int) {
