@@ -31,7 +31,7 @@ final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
                 return
             }
             if granted {
-                #if canImport(UIKit)
+                #if canImport(UIKit) && os(iOS)
                 DispatchQueue.main.async {
                     UIApplication.shared.registerForRemoteNotifications()
                 }
