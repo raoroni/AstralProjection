@@ -31,7 +31,7 @@ final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
                 return
             }
             if granted {
-                #if canImport(UIKit) && os(iOS)
+                #if canImport(UIKit)
                 DispatchQueue.main.async {
                     UIApplication.shared.registerForRemoteNotifications()
                 }
@@ -72,7 +72,7 @@ final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
                                 willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         // Show the banner even if the app is open
-        #if os(iOS)
+        #if canImport(UIKit)
         if #available(iOS 14.0, *) {
             completionHandler([.banner, .list, .sound])
         } else {
